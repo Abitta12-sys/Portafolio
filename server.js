@@ -69,6 +69,46 @@ function validar({ nombre, email, mensaje }) {
     return null;
 }
 
+/*
+ * Envío del mail.
+ * Render (plan gratis) bloquea SMTP, así que si existe RESEND_API_KEY se usa
+ * la API de Resend por HTTPS. Sin esa variable (en tu compu) se usa SMTP/Gmail.
+ */
+async function enviarMail({ asunto, texto, replyTo }) {
+    const destino = process.env.MAIL_TO || process.env.SMTP_USER;
+
+    if (process.env.RESEND_API_KEY) {
+        const respuesta = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                from: 'Portafolio <onboarding@resend.dev>',
+                to: [destino],
+                reply_to: replyTo,
+                subject: asunto,
+                text: texto
+            }),
+            signal: AbortSignal.timeout(10000)
+        });
+
+        if (!respuesta.ok) {
+            throw new Error(`Resend ${respuesta.status}: ${await respuesta.text()}`);
+        }
+        return;
+    }
+
+    await transporter.sendMail({
+        from: `"Portafolio" <${process.env.SMTP_USER}>`,
+        to: destino,
+        replyTo,
+        subject: asunto,
+        text: texto
+    });
+}
+
 /*API*/
 const contactoLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -103,13 +143,14 @@ app.post('/api/contacto', contactoLimiter, async (req, res) => {
     }
 
     try {
-        await transporter.sendMail({
-            from: `"Portafolio" <${process.env.SMTP_USER}>`,
-            to: process.env.MAIL_TO || process.env.SMTP_USER,
-            replyTo: datos.email,
-            subject: `Contacto desde el portafolio - ${datos.nombre}`,
-            
-            text: `Nombre: ${datos.nombre}\nEmail: ${datos.email}\n\nMensaje:\n${datos.mensaje}`
+        await enviarMail({
+            asunto: `Contacto desde el portafolio - ${datos.nombre}`,
+            texto: `Nombre: ${datos.nombre}
+Email: ${datos.email}
+
+Mensaje:
+${datos.mensaje}`,
+            replyTo: datos.email
         });
 
         return res.json({ ok: true });
@@ -145,8 +186,12 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
     console.log(`Servidor listo en http://localhost:${PORT}`);
 
-    transporter.verify().then(
-        () => console.log('SMTP configurado correctamente.'),
-        (err) => console.warn('Revisá la config SMTP en .env:', err.message)
-    );
+    if (process.env.RESEND_API_KEY) {
+        console.log('Envío de mails por Resend (API HTTPS).');
+    } else {
+        transporter.verify().then(
+            () => console.log('SMTP configurado correctamente.'),
+            (err) => console.warn('Revisá la config SMTP en .env:', err.message)
+        );
+    }
 });
