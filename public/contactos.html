@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactame | Abigail Chamorro</title>
+    <meta name="description" content="Portafolio de Abigail Chamorro: desarrollo full stack, diseño textil y enfermería.">
+    <meta name="theme-color" content="#080808">
+    <link rel="icon" href="img/Imgabi.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Glow effect -->
+    <div class="glow"></div>
+
+    <div class="container">
+        <aside class="sidebar">
+                <div class="logo">
+                    Abigail Chamorro
+                </div>
+                <img class="log-perfil" width="150" height="150" src="img/Imgabi.webp" alt="imagen de perfil de Abigail">
+
+                <div class="sidebar-seccion">
+
+                    <span class="label">Especialización</span>
+                    <p>
+                        Full Stack Developer<br>
+                        Diseño textil<br>
+                        Enfermería
+                    </p>
+                    <br>
+                </div>
+            <!--Sobre mi-->
+            <div class="sidebar-seccion">
+                <span class="label">Sobre mi</span>
+                <p>Desarrollo mis conocimientos en programación, 
+                   diseño textil y enfermería, combinando 
+                   creatividad, salud y tecnologia. </p>
+            </div>
+
+            <!-- Contactos -->
+            <div class="social">
+                <a href="https://github.com/Abitta12-sys" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/abigail-chamorro-9b329742b/" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <!-- Insta: lo agrego cuando tenga cuenta xD
+                <a href="#" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>-->
+                <a href="mailto:jakechamorro12@gmail.com" target="_blank">
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <nav>
+
+                <ul>
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#proyectos">Proyectos</a></li>
+                    <li><a href="contactos.html" class="active">Contactame</a></li>
+                </ul>
+
+            </nav>
+
+            <section class="contact-section" id="contacto">
+                <div class="contact-header">
+                    <span class="badge">Hablemos</span>
+                    <h2>Contactame</h2>
+                    <p>¿Tenés una propuesta o consulta? Escribime, te respondo a la brevedad.</p>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" minlength="2" maxlength="80" autocomplete="name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" maxlength="120" autocomplete="email" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <div class="input-wrap textarea-wrap">
+                            <i class="fa-regular fa-message"></i>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contame en qué puedo ayudarte..." minlength="10" maxlength="2000" required></textarea>
+                        </div>
+                    </div>
+                    <!-- Honeypot anti-bots: las personas no lo ven -->
+                    <div class="hp" aria-hidden="true">
+                        <label for="web">No completar</label>
+                        <input type="text" id="web" name="web" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        Enviar mensaje
+                    </button>
+                    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <footer class="footer"><p>© 2026 Abigail. Todos los derechos reservados.</p></footer>
+
+</body>
+</html>
