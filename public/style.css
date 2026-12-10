@@ -1,7 +1,4 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* { margin: 0; padding: 0; box-sizing: border-box;
 }
 
 html {
@@ -227,10 +224,10 @@ nav ul li a.active {
 
 .hero h1 {
     max-width: 850px;
-    font-size: clamp(42px, 6vw, 78px);
+    font-size: clamp(28px, 3.5vw, 44px);
     line-height: 1.05;
     font-weight: 500;
-    letter-spacing: -3px;
+    letter-spacing: -1px;
     color: #eeeeee;
     position: relative;
     z-index: 1;
@@ -378,7 +375,7 @@ a {
     }
 
     .hero h1 {
-        font-size: 42px;
+        font-size: 28px;
         letter-spacing: -2px;
     }
 
